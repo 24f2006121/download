@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reizhuzen"
+version = "0.1.0"
+description = "A package to download videos from YouTube and Instagram"
+dependencies = [
+    "yt-dlp",
+    "click"
+]
+
+[project.scripts]
+reizhuzen = "reizhuzen.cli:main"
+
+[tool.setuptools]
+packages = ['reizhuzen']
