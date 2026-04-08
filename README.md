@@ -1,87 +1,77 @@
-# Reizhuzen Video Downloader
+# Reizhuzen
 
-A minimal and robust Python package built on top of `yt-dlp` for intelligently downloading videos and audio from YouTube and Instagram.
+Reizhuzen is a small downloader built on top of `yt-dlp`. It can save video downloads or extract MP3 audio from supported platforms such as YouTube and Instagram.
 
-## Core Features
-- 🎥 Download videos intelligently with automated selection logic.
-- 🎵 Extract MP3 audio from any supported video, music-mix, or reel.
-- 📁 Automatic folder curation which sends downloads to `Audio/` and `Video/` directories.
-- ⚡ Smart playlist skipping ensures you don't accidentally download infinite YouTube Mixes unless explicitly requested.
+## Features
 
----
+- Download video into a `Video/` folder automatically.
+- Extract MP3 audio into an `Audio/` folder automatically.
+- Control the maximum video quality during download.
+- Skip playlists by default unless you explicitly allow them.
+- Keep downloads limited to only two folders: `Video/` and `Audio/`.
 
-## 🚀 Installation
-
-Because this is packaged as a standard Python module, you can install it into any Python environment using `pip`. 
-
-Open your terminal in this package's directory and run:
+## Installation
 
 ```bash
-# Standard install
-pip install .
-
-# For development (updates automatically when you change the .py files)
-pip install -e .
+pip install reizhuzen
 ```
 
----
+## CLI Usage
 
-## 💻 How to Use (Command Line)
+Download a video:
 
-Once installed, the `reizhuzen` command is registered globally on your system. You can invoke it from any directory in your terminal!
-
-### 1. Download a Video
-Simply pass the URL to the command:
 ```bash
 reizhuzen "https://www.youtube.com/watch?v=your_video_id"
 ```
-✅ Your download will be saved automatically inside a `Video/` folder in your current directory.
 
-### 2. Download Audio Only
-Pass the `-a` (or `--audio`) flag to extract just the MP3:
-```bash
-reizhuzen "https://www.instagram.com/reel/your_audio_clip" --audio
-```
-✅ Your download will be saved automatically inside an `Audio/` folder.
+Download audio only:
 
-### 3. Specify an Output Path
-Pass the `-o` (or `--output`) argument to pick exactly where the `Video/` or `Audio/` folders should be generated:
 ```bash
-reizhuzen "https://www.youtube.com/watch?v=..." -o "C:\My\Custom\Folder"
+reizhuzen "https://www.youtube.com/watch?v=your_video_id" --audio
 ```
 
-### 4. Download a Full Playlist
-If you paste a YouTube link that contains a playlist (e.g. `&list=RD...`), Reizhuzen will ignore the playlist and only download the specific video you requested to prevent downloading 100+ items by accident.
+Download video with a quality cap:
 
-If you explicitly **want** to download the whole playlist, you must pass the `--playlist` (or `-p`) flag:
 ```bash
-reizhuzen "https://www.youtube.com/watch?v=...&list=..." --playlist
+reizhuzen "https://www.youtube.com/watch?v=your_video_id" --quality 720
 ```
 
-You can view the full help menu at any time by running:
+Supported `--quality` values:
+
+```text
+best, 2160, 1440, 1080, 720, 480, 360
+```
+
+Download a playlist:
+
+```bash
+reizhuzen "https://www.youtube.com/watch?v=abc123&list=playlist_id" --playlist
+```
+
+Show help:
+
 ```bash
 reizhuzen --help
 ```
 
----
-
-## 🐍 Using as a Python Library
-
-Because this is a real python package, you can just import it into any other python script you write on your machine!
+## Python Usage
 
 ```python
 from reizhuzen import download_video
 
-print("Starting custom download process...")
-
-# Download
 success = download_video(
-    url="https://www.youtube.com/watch?v=...", 
-    output_path="./my_cool_assets", 
-    audio_only=True,
-    download_playlist=False
+    url="https://www.youtube.com/watch?v=your_video_id",
+    audio_only=False,
+    download_playlist=False,
+    video_quality="1080",
 )
 
-if success:
-    print("Files acquired successfully!")
+print("success:", success)
 ```
+
+## Notes
+
+- `--quality` only affects video downloads.
+- Video mode requests the best available stream up to the selected resolution.
+- Downloads are always saved into `./Video` or `./Audio`.
+- Installing `ffmpeg` is recommended for the best merged video/audio output.
